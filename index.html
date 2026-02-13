@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+  <title>Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin:0;
+      padding:0;
+      text-align:center;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(120deg, #ffdde1, #ee9ca7);
+      height:100vh;
+      overflow:hidden;
+      position:relative;
+    }
+
+    h1 {
+      font-size:2em;
+      color:white;
+      margin-top:50px;
+    }
+
+    p {
+      color:white;
+      font-size:1.2em;
+      margin:20px;
+    }
+
+    .buttonContainer {
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      margin-top:40px;
+      flex-wrap:wrap;
+    }
+
+    button {
+      padding:15px 30px;
+      font-size:18px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      color:white;
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color:#ff4d6d;
+    }
+
+    #noBtn {
+      background-color:#ff9933;
+    }
+
+    #messageContainer {
+      position:fixed;
+      top:20px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:1000;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      pointer-events:none;
+    }
+
+    .message {
+      background: rgba(255,255,255,0.9);
+      color: #333;
+      padding:8px 16px;
+      border-radius:8px;
+      font-size:0.95em;
+      box-shadow:0 0 8px rgba(0,0,0,0.3);
+      opacity:0;
+      animation: fadeInOut 1.5s forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% {opacity:0; transform:translateY(-20px);}
+      10% {opacity:1; transform:translateY(0);}
+      90% {opacity:1; transform:translateY(0);}
+      100% {opacity:0; transform:translateY(-20px);}
+    }
+
+    #countdown {
+      color:white;
+      font-size:1.2em;
+      margin-top:10px;
+    }
+
+    /* floating hearts animation */
+    .heart {
+      position:absolute;
+      color:red;
+      font-size:20px;
+      animation: floatUp 3s linear infinite;
+      user-select:none;
+    }
+
+    @keyframes floatUp {
+      0% {transform: translateY(0) scale(1);}
+      50% {transform: translateY(-50px) scale(1.2);}
+      100% {transform: translateY(-100px) scale(1);}
+    }
+
+    /* confetti */
+    .confetti {
+      position:absolute;
+      width:10px;
+      height:10px;
+      background-color:yellow;
+      opacity:0.7;
+      pointer-events:none;
+    }
+
+  </style>
+</head>
+<body>
+
+<h1>Will You Be My Valentine, ❤️?</h1>
+<p>From a jahil aadmi & ka p***a you Love most 🫣</p>
+
+<div class="buttonContainer">
+  <button id="yesBtn">YES my 💙</button>
+  <button id="noBtn">NO 😜</button>
+</div>
+
+<div id="messageContainer"></div>
+<div id="countdown"></div>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const messageContainer = document.getElementById('messageContainer');
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (10 + Math.random()*20) + 'px';
+    heart.innerText = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+  setInterval(createHeart,500);
+
+  // NO button messages
+  const messages = [
+    "Are you serious? 🥺",
+    "Think again 😌",
+    "Only YES is allowed 💘",
+    "Try harder 😜",
+    "System error: NO not allowed 😂",
+    "Come on, say YES ❤️",
+    "NO doesn't exist here 😏",
+    "Don't even try 😆",
+    "YES is your destiny 💖",
+    "Please say YES 😍"
+  ];
+
+  let messageIndex = 0;
+
+  noBtn.addEventListener('click', function() {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('message');
+    msgDiv.innerText = messages[messageIndex];
+    messageContainer.appendChild(msgDiv);
+
+    setTimeout(()=>{
+      msgDiv.remove();
+    },1500);
+
+    messageIndex = (messageIndex+1)%messages.length;
+  });
+
+  // YES button with confetti
+  yesBtn.onclick = function() {
+    alert("Yayyyy! I knew you would say YES 😍❤️ LoveYouuuu Soo much 💋♥️");
+    for(let i=0;i<50;i++){
+      const conf = document.createElement('div');
+      conf.classList.add('confetti');
+      conf.style.left = Math.random()*window.innerWidth + 'px';
+      conf.style.top = Math.random()*window.innerHeight + 'px';
+      conf.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+      document.body.appendChild(conf);
+      setTimeout(()=>conf.remove(),2000);
+    }
+  }
+
+  // Countdown Timer to next Valentine's Day
+  const countdownEl = document.getElementById('countdown');
+  function updateCountdown(){
+    const now = new Date();
+    let year = now.getFullYear();
+    const target = new Date(`Feb 14, ${year} 00:00:00`);
+    if(now > target){ year +=1; }
+    const nextValentine = new Date(`Feb 14, ${year} 00:00:00`);
+    const diff = nextValentine - now;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hrs = Math.floor((diff/(1000*60*60))%24);
+    const mins = Math.floor((diff/(1000*60))%60);
+    const secs = Math.floor((diff/1000)%60);
+    countdownEl.innerText = `Next Valentine in ${days}d ${hrs}h ${mins}m ${secs}s`;
+  }
+  setInterval(updateCountdown,1000);
+  updateCountdown();
+
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
